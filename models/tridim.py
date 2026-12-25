@@ -489,6 +489,70 @@ class AxisAttention(nn.Module):
 # TriDim block - cross-axis attention with per-branch DropPath
 # =============================================================================
 
+class FlattenedTransformer(nn.Module):
+    """Flatten S x L or C x L and restore the grid for each readout level."""
+
+    def __init__(self, width, tokens, heads, depth, dropout, flatten_cl=False):
+        super().__init__()
+        self.flatten_cl = flatten_cl
+        self.layers = nn.ModuleList([
+            nn.TransformerEncoderLayer(
+                d_model=width, nhead=heads, dim_feedforward=2 * width,
+                dropout=dropout, activation="gelu", batch_first=True, norm_first=True,
+            )
+            for _ in range(depth)
+        ])
+        self.pos = nn.Parameter(torch.empty(1, tokens, width))
+        nn.init.normal_(self.pos, std=0.02)
+
+    def forward(self, grid, return_all_layers=False):
+        if self.flatten_cl:
+            grid = grid.transpose(1, 2)
+        b, width, rows, cols = grid.shape
+        x = grid.permute(0, 2, 3, 1).reshape(b, rows * cols, width) + self.pos
+        outputs = []
+        for i, layer in enumerate(self.layers):
+            x = layer(x)
+            if return_all_layers or i == len(self.layers) - 1:
+                y = x.reshape(b, rows, cols, width).permute(0, 3, 1, 2)
+                outputs.append((y.transpose(1, 2) if self.flatten_cl else y).contiguous())
+        return outputs if return_all_layers else outputs[-1]
+
+
+class CBraModAttention(nn.Module):
+    """CBraMod spatial/temporal attention on TriDim's [B, C, S, L] features."""
+
+    def __init__(self, embed_dim: int, n_heads: int, dropout: float):
+        super().__init__()
+        if n_heads < 2 or n_heads % 2 or embed_dim % n_heads:
+            raise ValueError("CBraMod attention requires even heads and S divisible by n_heads")
+        self.norm = nn.LayerNorm(embed_dim)
+        half_embed = embed_dim // 2
+        half_heads = n_heads // 2
+        self.spatial = nn.MultiheadAttention(
+            half_embed, half_heads, dropout=dropout, batch_first=True,
+        )
+        self.temporal = nn.MultiheadAttention(
+            half_embed, half_heads, dropout=dropout, batch_first=True,
+        )
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.norm(x.transpose(2, 3))  # [B, C, L, S]
+        batch, channels, patches, embed_dim = x.shape
+        half_embed = embed_dim // 2
+        spatial, temporal = x.chunk(2, dim=-1)
+
+        # Channels at one patch and patches within one channel, respectively.
+        spatial = spatial.transpose(1, 2).reshape(batch * patches, channels, half_embed)
+        spatial = self.spatial(spatial, spatial, spatial, need_weights=False)[0]
+        spatial = spatial.reshape(batch, patches, channels, half_embed).transpose(1, 2)
+        temporal = temporal.reshape(batch * channels, patches, half_embed)
+        temporal = self.temporal(temporal, temporal, temporal, need_weights=False)[0]
+        temporal = temporal.reshape(batch, channels, patches, half_embed)
+        return self.dropout(torch.cat((spatial, temporal), dim=-1)).transpose(2, 3)
+
+
 class TriAxisMixerBlock(nn.Module):
     """
     TriDim pre-normalization + dual-residual + shared cross-axis attention
@@ -537,24 +601,33 @@ class TriAxisMixerBlock(nn.Module):
         axis_execution_mode: str = "parallel",
         use_axis_attention: bool = True,
         use_axis_ffn: bool = True,
+        cbramod_attention: bool = False,
+        renormalize_axis_fusion: bool = False,
     ):
         super().__init__()
         self.channel_dim = int(channel_dim)
         self.k_dim = int(k_dim)
         self.t_dim = int(t_dim)
 
-        # ---- Per-axis RMSNorm: one set for the attention path, one for MLP ----
-        self.norm_c_attn = AxisRMSNorm(self.channel_dim, axis=1)
-        self.norm_k_attn = AxisRMSNorm(self.k_dim,       axis=2)
-        self.norm_t_attn = AxisRMSNorm(self.t_dim,       axis=3)
+        self.renormalize_axis_fusion = renormalize_axis_fusion
+        self.cbramod_attention = None
+        if cbramod_attention:
+            if not use_axis_attention or axis_execution_mode != "parallel" or axis_branch_drop_prob:
+                raise ValueError("Criss-cross attention requires parallel attention without branch dropout")
+            self.cbramod_attention = CBraModAttention(self.k_dim, n_heads, dropout)
+        else:
+            self.norm_c_attn = AxisRMSNorm(self.channel_dim, axis=1)
+            self.norm_k_attn = AxisRMSNorm(self.k_dim,       axis=2)
+            self.norm_t_attn = AxisRMSNorm(self.t_dim,       axis=3)
+
         self.norm_c_mlp = AxisRMSNorm(self.channel_dim, axis=1)
         self.norm_k_mlp = AxisRMSNorm(self.k_dim,       axis=2)
         self.norm_t_mlp = AxisRMSNorm(self.t_dim,       axis=3)
 
-        # ---- Shared cross-axis attention: 3 modules, each used twice ----
-        self.attn_for_c = AxisAttention(self.channel_dim, n_heads=n_heads, dropout=dropout)
-        self.attn_for_k = AxisAttention(self.k_dim,       n_heads=n_heads, dropout=dropout)
-        self.attn_for_t = AxisAttention(self.t_dim,       n_heads=n_heads, dropout=dropout)
+        if not cbramod_attention:
+            self.attn_for_c = AxisAttention(self.channel_dim, n_heads=n_heads, dropout=dropout)
+            self.attn_for_k = AxisAttention(self.k_dim,       n_heads=n_heads, dropout=dropout)
+            self.attn_for_t = AxisAttention(self.t_dim,       n_heads=n_heads, dropout=dropout)
 
         # ---- Axis-wise MLPs ----
         self.channel_mlp = AxisMLP(self.channel_dim, dropout=dropout)
@@ -562,7 +635,7 @@ class TriAxisMixerBlock(nn.Module):
         self.t_mlp       = AxisMLP(self.t_dim,       dropout=dropout)
 
         # ---- Soft fusion logits (one set per path) ----
-        self.attn_fusion_logits = nn.Parameter(torch.zeros(3))
+        self.attn_fusion_logits = None if cbramod_attention else nn.Parameter(torch.zeros(3))
         self.mlp_fusion_logits  = nn.Parameter(torch.zeros(3))
 
         # ---- LayerScale gamma ----
@@ -600,8 +673,14 @@ class TriAxisMixerBlock(nn.Module):
     # Branch computations
     # -------------------------------------------------------------------------
 
+    def _fusion_weights(self, logits):
+        weights = torch.softmax(logits, dim=0)
+        return weights / weights.sum() if self.renormalize_axis_fusion else weights
+
     def _attn_branch(self, x: torch.Tensor) -> torch.Tensor:
         """Cross-axis attention branch with per-axis DropPath (DSS)."""
+        if self.cbramod_attention is not None:
+            return self.dp_k_attn(self.cbramod_attention(x))
         # C-view: norm along C, attend along K and along T (shared params).
         x_c = self.norm_c_attn(x)
         c_out = 0.5 * (
@@ -645,7 +724,7 @@ class TriAxisMixerBlock(nn.Module):
                     c_out = c_out * scale
                     k_out = k_out * scale
 
-        w = torch.softmax(self.attn_fusion_logits, dim=0)
+        w = self._fusion_weights(self.attn_fusion_logits)
         return w[0] * c_out + w[1] * k_out + w[2] * t_out
 
     def _mlp_branch(self, x: torch.Tensor) -> torch.Tensor:
@@ -659,7 +738,7 @@ class TriAxisMixerBlock(nn.Module):
         x_t = self.norm_t_mlp(x)
         t_out = self.t_mlp(x_t, dim=3)
 
-        w = torch.softmax(self.mlp_fusion_logits, dim=0)
+        w = self._fusion_weights(self.mlp_fusion_logits)
         fused = w[0] * c_out + w[1] * k_out + w[2] * t_out
         return self.dp_mlp(fused)
 
@@ -764,6 +843,8 @@ class TriAxisEncoder(nn.Module):
         axis_execution_mode: str = "parallel",
         use_axis_attention: bool = True,
         use_axis_ffn: bool = True,
+        cbramod_attention: bool = False,
+        renormalize_axis_fusion: bool = False,
     ):
         super().__init__()
 
@@ -801,6 +882,8 @@ class TriAxisEncoder(nn.Module):
                 axis_execution_mode=axis_execution_mode,
                 use_axis_attention=use_axis_attention,
                 use_axis_ffn=use_axis_ffn,
+                cbramod_attention=cbramod_attention,
+                renormalize_axis_fusion=renormalize_axis_fusion,
             )
             for i in range(n_layers)
         ])
@@ -968,25 +1051,33 @@ class BasisMixer(nn.Module):
         # -------------------------
         # Tri-axis encoder (TriDim block with DSS)
         # -------------------------
-        self.encoder = TriAxisEncoder(
-            self.channel_basis_dim,
-            self.k_basis_dim,
-            self.t_basis_dim,
-            n_layers=self.n_layers,
-            n_heads=self.n_heads,
-            dropout=self.dropout,
-            layer_scale_init=self.layer_scale_init,
-            drop_path_c=self.drop_path_c,
-            drop_path_k=self.drop_path_k,
-            drop_path_t=self.drop_path_t,
-            drop_path_mlp=self.drop_path_mlp,
-            drop_path_schedule=self.drop_path_schedule,
-            axis_branch_drop_prob=self.axis_branch_drop_prob,
-            axis_branch_drop_mode=self.axis_branch_drop_mode,
-            axis_execution_mode=self.axis_execution_mode,
-            use_axis_attention=self.use_axis_attention,
-            use_axis_ffn=self.use_axis_ffn,
-        )
+        if _get_config(configs, "readout_mode", "tri_axis") == "flattened":
+            self.encoder = FlattenedTransformer(
+                self.channel_basis_dim, self.k_basis_dim * self.t_basis_dim,
+                self.n_heads, self.n_layers, self.dropout,
+            )
+        else:
+            self.encoder = TriAxisEncoder(
+                self.channel_basis_dim,
+                self.k_basis_dim,
+                self.t_basis_dim,
+                n_layers=self.n_layers,
+                n_heads=self.n_heads,
+                dropout=self.dropout,
+                layer_scale_init=self.layer_scale_init,
+                drop_path_c=self.drop_path_c,
+                drop_path_k=self.drop_path_k,
+                drop_path_t=self.drop_path_t,
+                drop_path_mlp=self.drop_path_mlp,
+                drop_path_schedule=self.drop_path_schedule,
+                axis_branch_drop_prob=self.axis_branch_drop_prob,
+                axis_branch_drop_mode=self.axis_branch_drop_mode,
+                axis_execution_mode=self.axis_execution_mode,
+                use_axis_attention=self.use_axis_attention,
+                use_axis_ffn=self.use_axis_ffn,
+                cbramod_attention=_get_config(configs, "cbramod_attention", False),
+                renormalize_axis_fusion=_get_config(configs, "renormalize_axis_fusion", False),
+            )
 
         # -------------------------
         # Readout: single-layer or multi-level tri-axis pooling

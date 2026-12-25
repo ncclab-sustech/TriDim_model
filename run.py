@@ -512,16 +512,10 @@ if __name__ == "__main__":
             errors.append("paper configurations require select_metric=Accuracy")
         manifest = getattr(args, "external_split_manifest", None)
         seeds = list(args.seeds or [])
-        is_fixed_loso = (
-            manifest
-            and "{seed}" not in str(manifest)
-            and seeds == [42]
-        )
-        if seeds != [5, 42, 43] and not is_fixed_loso:
-            errors.append(
-                "paper configurations require seeds=[5, 42, 43], except "
-                "released fixed-fold LOSO controls which use seed 42"
-            )
+        protocols = ([5, 42, 43], [17, 42, 43, 44, 45])
+        single_run = len(seeds) == 1 and any(seeds[0] in group for group in protocols)
+        if seeds not in protocols and not single_run:
+            errors.append(f"Expected one benchmark seed or one of {protocols}")
         if manifest:
             for seed in args.seeds:
                 path = str(manifest).format(seed=seed)

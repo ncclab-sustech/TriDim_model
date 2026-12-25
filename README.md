@@ -8,7 +8,7 @@ TriDim preserves three complementary axes of EEG signals: **channels (C)**, **sh
 
 *TriDim overview. EEG signals are organized into patches and projected along the three axes. Each TriDim block combines cross-axis attention, dimension-specific stochastic depth, and axis-specific feed-forward networks through learned softmax fusion. Multi-level readout aggregates representations from multiple blocks for prediction. Click the figure to view it at full resolution.*
 
-The supervised Full benchmark reports **57.70% average accuracy across eight datasets**, using **three seeds (5, 42, and 43)** and a nominal **8:1:1 train/validation/test split**. Pretraining integrations are separate experiments.
+The archived Full benchmark reports **57.70% average accuracy across eight datasets**, using **three seeds (5, 42, and 43)** and a nominal **8:1:1 train/validation/test split**. Pretraining integrations are separate experiments.
 
 ## What is included
 
@@ -59,7 +59,7 @@ TriDim_model/
 
 </details>
 
-## Paper Full results
+## Archived Full results
 
 Archived test accuracies are reported as **mean ± sample standard deviation** over seeds **5, 42, and 43**. Each run selects its checkpoint using **validation accuracy**, followed by held-out test evaluation.
 
@@ -160,6 +160,19 @@ python scripts/run_full_paper.py --datasets AD65 --gpus 0
 ```
 
 Each dataset/seed combination receives an isolated working directory under `runs/<timestamp>/`, containing the effective `config.yaml`, `command.json`, `train.log`, `exit_code.txt`, and training outputs. Use `--output-dir /path/to/new/run-directory` to select a destination that does not already exist.
+
+Add `--five-seeds` to `scripts/run_full_paper.py` for seeds 17, 42, 43, 44 and 45. This generates SEED-V and SleepEDF splits locally from the prepared participant and recording IDs.
+
+### BCI-IV-2a LOSO and inference
+
+The nine folds use all 5,184 trials with seed 42 by default. Each fold holds out one participant for testing and the next for validation, wrapping from A09 to A01. The CUDA benchmark uses FP32 with batch sizes 1 and 16.
+
+```bash
+python scripts/run_bcic2a.py --models Full Flat_SL Flat_CL
+python scripts/run_bcic2a.py --profile --models Full Flat_SL Flat_CL CrissCross
+```
+
+For all five LOSO models, run `python pretraining/prepare_upstreams.py --families cbramod`, clone [EEG-Deformer](https://github.com/yi-ding-cs/EEG-Deformer) into `pretraining/upstream/EEG-Deformer` and install `einops`. Append `CBraMod EEGDeformer --weights /path/to/pretrained_weights.pth` to either command with the [CBraMod](https://github.com/wjq-learning/CBraMod) checkpoint.
 
 ## TriDim pretraining
 
