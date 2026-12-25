@@ -54,7 +54,7 @@ def main():
     p.add_argument('--gpus',nargs='+',default=['0'])
     p.add_argument('--output-dir',type=Path)
     p.add_argument('--dry-run',action='store_true')
-    p.add_argument('--five-seeds',action='store_true',help='Run seeds 17, 42, 43, 44 and 45')
+    p.add_argument('--five-seeds', action='store_true', help=argparse.SUPPRESS)  # Backward compatibility
     a=p.parse_args()
     if len(a.gpus)!=len(set(a.gpus)):p.error('GPU identifiers must be unique')
     if len(a.datasets)!=len(set(a.datasets)):p.error('Datasets must be unique')
@@ -65,21 +65,16 @@ def main():
     jobs=[]
     for ds in a.datasets:
         original=ROOT/PROTOCOL['configs'][ds]
-        for seed in ([17,42,43,44,45] if a.five_seeds else PROTOCOL['seeds']):
+        for seed in PROTOCOL['seeds']:
             cfg=yaml.safe_load(original.read_text());params=cfg['params']
-            assert params['model']==PROTOCOL['model'] and params['seeds']==[5,42,43]
+            assert params['model']==PROTOCOL['model'] and params['seeds']==PROTOCOL['seeds']
             assert params['train_ratio']==.8 and params['val_ratio']==.1 and params['select_metric']=='Accuracy'
             target=output/f'{ds}_seed{seed}'
             cfg['root_path']=str(Path(cfg['root_path'].replace('${TRIDIM_DATA_ROOT}',data or '/path/to/preprocessed/eeg')).resolve())
             params.update(seeds=[seed],seed=seed,seed_start=seed,itr=1,gpu=0,gpu_idx=[0],use_multi_gpu=False)
-            if a.five_seeds:
-                params['renormalize_axis_fusion']=True
             for mapping in [cfg,params]:
-                for key in ['electrode_csv','canonical_channel_coord_path','input_channel_coord_path','external_split_manifest']:
+                for key in ['electrode_csv','canonical_channel_coord_path','input_channel_coord_path']:
                     if isinstance(mapping.get(key),str):
-                        if key=='external_split_manifest' and a.five_seeds:
-                            mapping[key]=str(target/'split.json')
-                            continue
                         mapping[key]=str((ROOT/mapping[key].format(seed=seed)).resolve())
                         assert Path(mapping[key]).is_file(),mapping[key]
             command=[sys.executable,str(ROOT/'run.py'),'--model',PROTOCOL['model'],'--data',ds,'--dataset_paths_yaml',str(target/'config.yaml'),'--root_path',cfg['root_path'],'--seeds',str(seed),'--seed_start',str(seed),'--gpu','0','--gpu_idx','0']
@@ -87,7 +82,8 @@ def main():
                 print(json.dumps({'dataset':ds,'seed':seed,'cwd':str(target),'config':str(original),'command':command}));continue
             assert Path(cfg['root_path']).is_dir(),cfg['root_path']
             target.mkdir()
-            if a.five_seeds and params.get('external_split_manifest'):
+            if params['split_mode']=='external_manifest':
+                params['external_split_manifest']=str(target/'split.json')
                 manifest=benchmark_split(cfg['root_path'],ds,seed)
                 (target/'split.json').write_text(json.dumps(manifest))
             (target/'config.yaml').write_text(yaml.safe_dump(cfg,sort_keys=False))

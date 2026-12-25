@@ -26,9 +26,10 @@ params:
   gpu: 0
   gpu_idx:
   - 0
-  itr: 3
-  seeds: [5, 42, 43]
-  seed_start: 5
+  itr: 5
+  seeds: [17, 42, 43, 44, 45]
+  renormalize_axis_fusion: true
+  seed_start: 17
   train_epochs: 100
   use_cosine_scheduler: true
   warmup_epochs: 5
@@ -54,4 +55,4 @@ params:
   drop_path_mlp: 0.02
   drop_path_schedule: constant
   stem_dropout: 0.05
-  seed: 42
+  seed: 17

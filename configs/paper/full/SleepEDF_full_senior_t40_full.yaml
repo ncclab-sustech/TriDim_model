@@ -5,14 +5,14 @@ electrode_csv: ./configs/electrodes/sleep-cassette-200hz.csv
 electrode_montage_used: standard_1020
 params:
   model: tridim
-  itr: 3
-  seeds: [5, 42, 43]
-  seed: 5
-  seed_start: 5
+  itr: 5
+  seeds: [17, 42, 43, 44, 45]
+  renormalize_axis_fusion: true
+  seed: 17
+  seed_start: 17
   # Exact benchmark indices: session-level split, and training-only t40
   # sampling (at most 40 epochs per session and sleep-stage label).
   split_mode: external_manifest
-  external_split_manifest: ./configs/splits/SleepEDF_full_senior_seed_{seed}_downsample_t40.json
   train_ratio: 0.8
   val_ratio: 0.1
   select_metric: Accuracy

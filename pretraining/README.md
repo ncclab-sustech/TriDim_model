@@ -2,7 +2,7 @@
 
 This directory restores our CBraMod+TriDim, CSBrain+TriDim and REVE+TriDim
 pretraining implementations as browsable source. These are separate experiments
-from the supervised eight-dataset Full result (57.70%) at the repository root.
+from the [supervised Full benchmark](../README.md#full-results).
 They do not replace the root model, configurations, seeds or Full logs.
 
 ## Included

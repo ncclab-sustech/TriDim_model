@@ -4,9 +4,9 @@ __pycache__/
 .venv/
 venv/
 logs/*
-!logs/full/
-logs/full/*
-!logs/full/*.log
+!logs/full_5seeds/
+logs/full_5seeds/*
+!logs/full_5seeds/*.log
 checkpoints/
 runs/
 results/

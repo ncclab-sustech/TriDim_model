@@ -14,9 +14,9 @@ The [five-seed Full benchmark](logs/full_5seeds/) reports **57.28% average accur
 
 | Component | Contents |
 |---|---|
-| Supervised Full model | Model implementation, training code, eight dataset configurations, and a launcher for both seed sets |
-| Data preparation | Converters for eight downstream datasets, channel coordinates, and six fixed split manifests for SEED-V and SleepEDF |
-| Full results | 40 five-seed logs, 24 earlier three-seed logs, and result verification |
+| Supervised Full model | Model implementation, training code, eight dataset configurations, and a 40-run launcher |
+| Data preparation | Converters for eight downstream datasets, channel coordinates, and reference splits for SEED-V and SleepEDF |
+| Full results | 40 training logs, per-run metrics, and result verification |
 | Pretraining | CBraMod+TriDim, CSBrain+TriDim, and REVE+TriDim integration code, pinned upstream revisions, and TUH2k presets |
 | Pretraining evidence | Archived convergence data, source notes, and checkpoint size/hash metadata |
 
@@ -31,14 +31,13 @@ TriDim_model/
 ├── configs/
 │   ├── paper/full/      # Eight Full model configurations
 │   ├── electrodes/      # Channel coordinates
-│   └── splits/          # Fixed split manifests
+│   └── splits/          # Reference split manifests
 ├── data/                # Dataset metadata and preparation notes
 ├── data_provider/       # Training data loaders
 ├── exp/                 # Training and evaluation loops
 ├── models/tridim.py     # Supervised Full model
 ├── preprocessing/       # Eight downstream dataset converters
 ├── logs/full_5seeds/    # 40 Full runs
-├── logs/full/           # 24 earlier Full runs
 ├── reported/            # Per-run metrics, summary, and protocol
 ├── scripts/             # Full launcher and verification scripts
 ├── pretraining/
@@ -62,29 +61,25 @@ TriDim_model/
 
 ## Full results
 
-Test accuracy (%) is reported as **mean ± sample standard deviation**. Each run selects its checkpoint by validation accuracy. The [five-seed logs](logs/full_5seeds/) cover seeds 17, 42, 43, 44 and 45. The [earlier logs](logs/full/) cover seeds 5, 42 and 43.
+Test accuracy is reported as **mean ± sample standard deviation**. Each run selects its checkpoint by validation accuracy. The [five-seed logs](logs/full_5seeds/) cover seeds 17, 42, 43, 44 and 45.
 
-| Dataset | Five seeds | Three seeds (archive) |
-|---|---:|---:|
-| AD65 | 66.19 ± 10.80 | 63.83 ± 6.10 |
-| SleepEDF | 85.33 ± 2.23 | 85.61 ± 2.19 |
-| BCI-IV-2A | 50.83 ± 8.88 | 56.60 ± 2.71 |
-| SHU-MI | 62.62 ± 6.00 | 60.20 ± 7.16 |
-| PhysioNet-MI | 59.84 ± 6.64 | 60.43 ± 8.00 |
-| FACED | 51.73 ± 4.49 | 53.04 ± 2.87 |
-| SEED | 52.83 ± 2.47 | 52.87 ± 2.22 |
-| SEED-V | 28.91 ± 5.28 | 29.04 ± 4.34 |
-| **Eight-dataset macro average** | **57.28** | **57.70** |
+| Dataset | Accuracy (%) |
+|---|---:|
+| AD65 | 66.19 ± 10.80 |
+| SleepEDF | 85.33 ± 2.23 |
+| BCI-IV-2A | 50.83 ± 8.88 |
+| SHU-MI | 62.62 ± 6.00 |
+| PhysioNet-MI | 59.84 ± 6.64 |
+| FACED | 51.73 ± 4.49 |
+| SEED | 52.83 ± 2.47 |
+| SEED-V | 28.91 ± 5.28 |
+| **Eight-dataset macro average** | **57.28** |
 
-The macro average gives equal weight to each dataset mean; samples are not pooled across datasets. Comparisons require the same dataset set and evaluation protocol. Details are provided in the [paper protocol](PAPER_PROTOCOL.md) and [data preparation notes](data/README.md).
-
-Recompute both columns and verify the logs with Python. No PyTorch installation or EEG data is required.
+Each dataset contributes equally to the macro average. The [40 run records](reported/full_40_runs.json) and [summary](reported/full_summary.csv) can be checked against the logs with Python alone.
 
 ```bash
 python scripts/verify_reported_results.py
 ```
-
-The [24 run records](reported/full_24_runs.json) and [result summary](reported/full_summary.csv) refer to the earlier three-seed benchmark.
 
 ## Installation
 
@@ -134,19 +129,19 @@ The Full configurations expect the following directories beneath this parent:
 | SEED | `SEED` | `SEED` |
 | SEED-V | `SEED_V` | `SEED_V_10s` |
 
-Data dimensions and counts are listed in [data/datasets.csv](data/datasets.csv). Follow the [paper protocol](PAPER_PROTOCOL.md) when preparing data for the supplied configurations and split manifests.
+Data dimensions and counts are listed in [data/datasets.csv](data/datasets.csv). Follow the [paper protocol](PAPER_PROTOCOL.md) when preparing the data.
 
 ## Run the supervised Full benchmark
 
 The Full model identifier is **`tridim`**. The [paper configurations](configs/paper/full/) and [machine-readable protocol](reported/protocol.json) define the evaluation settings. Run the commands below from the repository root.
 
-Preview all eight datasets × three seeds without launching training:
+Preview the 40 runs across eight datasets and five seeds.
 
 ```bash
 python scripts/run_full_paper.py --gpus 0 1 2 3 --dry-run
 ```
 
-Run all 24 jobs on four allocated GPUs:
+Run the benchmark on four GPUs.
 
 ```bash
 python scripts/run_full_paper.py --gpus 0 1 2 3
@@ -154,7 +149,7 @@ python scripts/run_full_paper.py --gpus 0 1 2 3
 
 The launcher runs **four independent single-GPU jobs concurrently**. It does not distribute one Full model run across four GPUs. On a cluster, invoke it inside an allocated GPU job and use the device identifiers available in that allocation.
 
-To run one dataset with all three paper seeds:
+Run one dataset with all five seeds.
 
 ```bash
 python scripts/run_full_paper.py --datasets AD65 --gpus 0
@@ -162,7 +157,7 @@ python scripts/run_full_paper.py --datasets AD65 --gpus 0
 
 Each dataset/seed combination receives an isolated working directory under `runs/<timestamp>/`, containing the effective `config.yaml`, `command.json`, `train.log`, `exit_code.txt`, and training outputs. Use `--output-dir /path/to/new/run-directory` to select a destination that does not already exist.
 
-Add `--five-seeds` to `scripts/run_full_paper.py` for seeds 17, 42, 43, 44 and 45. This generates SEED-V and SleepEDF splits locally from the prepared participant and recording IDs.
+The launcher generates SEED-V and SleepEDF splits locally from participant and recording IDs, respectively.
 
 ### BCI-IV-2a LOSO and inference
 

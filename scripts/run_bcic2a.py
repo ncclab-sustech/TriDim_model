@@ -74,7 +74,7 @@ class Network(nn.Module):
         else:
             cfg = SimpleNamespace(**CONFIG, seq_len=800, enc_in=22, num_class=4,
                                   readout_mode="flattened" if name.startswith("Flat") else "tri_axis",
-                                  cbramod_attention=name == "CrissCross", renormalize_axis_fusion=True)
+                                  cbramod_attention=name == "CrissCross")
             self.net = tridim.Model(cfg)
             if name == "Flat_CL":
                 # Initialize the same frontend and readout as Flat_SL before swapping encoders.

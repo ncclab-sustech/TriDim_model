@@ -5,12 +5,12 @@ electrode_csv: ./configs/electrodes/SEED_V.csv
 electrode_montage_used: standard_1020
 params:
   model: tridim
-  itr: 3
-  seeds: [5, 42, 43]
-  seed: 5
-  seed_start: 5
+  itr: 5
+  seeds: [17, 42, 43, 44, 45]
+  renormalize_axis_fusion: true
+  seed: 17
+  seed_start: 17
   split_mode: external_manifest
-  external_split_manifest: ./configs/splits/SEED_V_10s_benchmark_seed_{seed}.json
   train_ratio: 0.8
   val_ratio: 0.1
   select_metric: Accuracy

@@ -24,8 +24,9 @@ params:
   - 0
   gradient_clip_norm: 1.0
   input_channel_coord_path: ./configs/electrodes/Physionet_MI.csv
-  itr: 3
-  seeds: [5, 42, 43]
+  itr: 5
+  seeds: [17, 42, 43, 44, 45]
+  renormalize_axis_fusion: true
   k_basis_dim: 32
   label_smoothing: 0
   layer_scale_init: 0.01
@@ -40,8 +41,8 @@ params:
   patch_len: 80
   patch_stride: 20
   patience: 20
-  seed: 5
-  seed_start: 5
+  seed: 17
+  seed_start: 17
   select_metric: Accuracy
   split_mode: stratified_random
   stem_dropout: 0.1

@@ -49,12 +49,13 @@ params:
   gpu: 0
   gpu_idx:
   - 0
-  itr: 3
-  seeds: [5, 42, 43]
-  seed_start: 5
+  itr: 5
+  seeds: [17, 42, 43, 44, 45]
+  renormalize_axis_fusion: true
+  seed_start: 17
   use_cosine_scheduler: true
   warmup_epochs: 5
   label_smoothing: 0.0
   gradient_clip_norm: 1.0
   eta_min: 1.0e-06
-  seed: 42
+  seed: 17

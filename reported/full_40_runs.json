@@ -1,0 +1,402 @@
+[
+  {
+    "dataset": "AD65",
+    "seed": 17,
+    "model": "tridim",
+    "test_accuracy": 0.7868,
+    "test_f1": 0.74813,
+    "config": "configs/paper/full/AD65_full.yaml",
+    "log_file": "logs/full_5seeds/AD65_seed17.log",
+    "log_sha256": "73734902e5380f6b703a9cc7a0ef205ade0ae81e8a0defa0ec0ba9e25bfec909"
+  },
+  {
+    "dataset": "AD65",
+    "seed": 42,
+    "model": "tridim",
+    "test_accuracy": 0.64146,
+    "test_f1": 0.62621,
+    "config": "configs/paper/full/AD65_full.yaml",
+    "log_file": "logs/full_5seeds/AD65_seed42.log",
+    "log_sha256": "4ab6bb046f3d6c01bf9b918fe9183fc1bbd2c494e85f8fdb5cf2db3dcbf35e04"
+  },
+  {
+    "dataset": "AD65",
+    "seed": 43,
+    "model": "tridim",
+    "test_accuracy": 0.56128,
+    "test_f1": 0.4493,
+    "config": "configs/paper/full/AD65_full.yaml",
+    "log_file": "logs/full_5seeds/AD65_seed43.log",
+    "log_sha256": "3bd818b7b8c1b826cbc684b6d307aca974a783db5912c570a05d7a6ab4e25d04"
+  },
+  {
+    "dataset": "AD65",
+    "seed": 44,
+    "model": "tridim",
+    "test_accuracy": 0.55874,
+    "test_f1": 0.53576,
+    "config": "configs/paper/full/AD65_full.yaml",
+    "log_file": "logs/full_5seeds/AD65_seed44.log",
+    "log_sha256": "94deb453d3faf482f3778632fd45a5b52b5d6f62dcb0fe1d3eb998558eed250b"
+  },
+  {
+    "dataset": "AD65",
+    "seed": 45,
+    "model": "tridim",
+    "test_accuracy": 0.76133,
+    "test_f1": 0.74871,
+    "config": "configs/paper/full/AD65_full.yaml",
+    "log_file": "logs/full_5seeds/AD65_seed45.log",
+    "log_sha256": "16cdfb5342186e74f2c344c456f8287e192b58139422f3234c14f569ce2faa00"
+  },
+  {
+    "dataset": "BCIC2A",
+    "seed": 17,
+    "model": "tridim",
+    "test_accuracy": 0.38715,
+    "test_f1": 0.38181,
+    "config": "configs/paper/full/BCIC2A_full.yaml",
+    "log_file": "logs/full_5seeds/BCIC2A_seed17.log",
+    "log_sha256": "a30df87be0b3b12e587eb8b85d1615ff608470795a63cfa36d573ee6a41a6e6d"
+  },
+  {
+    "dataset": "BCIC2A",
+    "seed": 42,
+    "model": "tridim",
+    "test_accuracy": 0.60764,
+    "test_f1": 0.60501,
+    "config": "configs/paper/full/BCIC2A_full.yaml",
+    "log_file": "logs/full_5seeds/BCIC2A_seed42.log",
+    "log_sha256": "fe1749c26b897d8bd2ab4f63e094773ad1e21ba292ad806dbe412b23869e3692"
+  },
+  {
+    "dataset": "BCIC2A",
+    "seed": 43,
+    "model": "tridim",
+    "test_accuracy": 0.57118,
+    "test_f1": 0.55949,
+    "config": "configs/paper/full/BCIC2A_full.yaml",
+    "log_file": "logs/full_5seeds/BCIC2A_seed43.log",
+    "log_sha256": "a43f6cca13b732f70cc9fb1602e9bdf1d5a9257cc90ccd6897ba130b2e7e4819"
+  },
+  {
+    "dataset": "BCIC2A",
+    "seed": 44,
+    "model": "tridim",
+    "test_accuracy": 0.52083,
+    "test_f1": 0.48721,
+    "config": "configs/paper/full/BCIC2A_full.yaml",
+    "log_file": "logs/full_5seeds/BCIC2A_seed44.log",
+    "log_sha256": "e2d9387148ecfd0afedb3a3be7621a28dedeee4631346f2c931b6a6ebda913ca"
+  },
+  {
+    "dataset": "BCIC2A",
+    "seed": 45,
+    "model": "tridim",
+    "test_accuracy": 0.45486,
+    "test_f1": 0.44476,
+    "config": "configs/paper/full/BCIC2A_full.yaml",
+    "log_file": "logs/full_5seeds/BCIC2A_seed45.log",
+    "log_sha256": "c588613696693bc0bcdd0382e6603e0584898a693961b518df6e2471fcd98829"
+  },
+  {
+    "dataset": "FACED_new",
+    "seed": 17,
+    "model": "tridim",
+    "test_accuracy": 0.56944,
+    "test_f1": 0.56941,
+    "config": "configs/paper/full/FACED_new_full.yaml",
+    "log_file": "logs/full_5seeds/FACED_new_seed17.log",
+    "log_sha256": "c8804839f7fb6b0bb4515de43c291d6236322f0cd4ed3072e51c65b279b1feb8"
+  },
+  {
+    "dataset": "FACED_new",
+    "seed": 42,
+    "model": "tridim",
+    "test_accuracy": 0.54266,
+    "test_f1": 0.54701,
+    "config": "configs/paper/full/FACED_new_full.yaml",
+    "log_file": "logs/full_5seeds/FACED_new_seed42.log",
+    "log_sha256": "733a485f4a9ee44cdde11df5155eb69b8d7a8526de873f755e797076efb811ee"
+  },
+  {
+    "dataset": "FACED_new",
+    "seed": 43,
+    "model": "tridim",
+    "test_accuracy": 0.53373,
+    "test_f1": 0.53824,
+    "config": "configs/paper/full/FACED_new_full.yaml",
+    "log_file": "logs/full_5seeds/FACED_new_seed43.log",
+    "log_sha256": "4536861d4cf886e3499d06d8df54a541a7d98716fb57cb61e03dc1c497c12349"
+  },
+  {
+    "dataset": "FACED_new",
+    "seed": 44,
+    "model": "tridim",
+    "test_accuracy": 0.46726,
+    "test_f1": 0.46997,
+    "config": "configs/paper/full/FACED_new_full.yaml",
+    "log_file": "logs/full_5seeds/FACED_new_seed44.log",
+    "log_sha256": "45a05700a15d562279e5ceec72f053020e718e3e32273b3163539eaa4c0cba26"
+  },
+  {
+    "dataset": "FACED_new",
+    "seed": 45,
+    "model": "tridim",
+    "test_accuracy": 0.47321,
+    "test_f1": 0.47444,
+    "config": "configs/paper/full/FACED_new_full.yaml",
+    "log_file": "logs/full_5seeds/FACED_new_seed45.log",
+    "log_sha256": "11abeb6f55bd3459883eb5edbd5ea4bdf0a5e7919aff2892a3588d872450d39f"
+  },
+  {
+    "dataset": "Physionet_MI",
+    "seed": 17,
+    "model": "tridim",
+    "test_accuracy": 0.56,
+    "test_f1": 0.56071,
+    "config": "configs/paper/full/Physionet_MI_full.yaml",
+    "log_file": "logs/full_5seeds/Physionet_MI_seed17.log",
+    "log_sha256": "aacbf36bac597c8b17bde050a07fe9b9da5b3cf6e5d9838d951959cca3c8e7fc"
+  },
+  {
+    "dataset": "Physionet_MI",
+    "seed": 42,
+    "model": "tridim",
+    "test_accuracy": 0.68339,
+    "test_f1": 0.68227,
+    "config": "configs/paper/full/Physionet_MI_full.yaml",
+    "log_file": "logs/full_5seeds/Physionet_MI_seed42.log",
+    "log_sha256": "001886e75dfeff3cccb50d70d2bc406ff7b3cab626ef8d4f877ee261f5f2088e"
+  },
+  {
+    "dataset": "Physionet_MI",
+    "seed": 43,
+    "model": "tridim",
+    "test_accuracy": 0.64667,
+    "test_f1": 0.6384,
+    "config": "configs/paper/full/Physionet_MI_full.yaml",
+    "log_file": "logs/full_5seeds/Physionet_MI_seed43.log",
+    "log_sha256": "ce9270595993b67a4da43566bb45679c1470cc13ffe0e76f0e8d3ff9126bc1b5"
+  },
+  {
+    "dataset": "Physionet_MI",
+    "seed": 44,
+    "model": "tridim",
+    "test_accuracy": 0.58333,
+    "test_f1": 0.58575,
+    "config": "configs/paper/full/Physionet_MI_full.yaml",
+    "log_file": "logs/full_5seeds/Physionet_MI_seed44.log",
+    "log_sha256": "a1118f1e84585e3a39a13cf2e65b5f6769d0469f199a59e3cd5ee8e3f33d9ae0"
+  },
+  {
+    "dataset": "Physionet_MI",
+    "seed": 45,
+    "model": "tridim",
+    "test_accuracy": 0.5184,
+    "test_f1": 0.51297,
+    "config": "configs/paper/full/Physionet_MI_full.yaml",
+    "log_file": "logs/full_5seeds/Physionet_MI_seed45.log",
+    "log_sha256": "f9640dca1f743c50deec732c90dd10deed9a67f845400c6b9d01f63f69559816"
+  },
+  {
+    "dataset": "SEED",
+    "seed": 17,
+    "model": "tridim",
+    "test_accuracy": 0.5005,
+    "test_f1": 0.48797,
+    "config": "configs/paper/full/SEED_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_seed17.log",
+    "log_sha256": "fde703ab5c32c51c6e8946dd897473fe7007d222b7fbcad5cd6553c27d0da458"
+  },
+  {
+    "dataset": "SEED",
+    "seed": 42,
+    "model": "tridim",
+    "test_accuracy": 0.53374,
+    "test_f1": 0.50537,
+    "config": "configs/paper/full/SEED_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_seed42.log",
+    "log_sha256": "826ac635ef00ea2c1e8ff5915bc95b6aba1d2c881f8c55a9923a855d82de9f0c"
+  },
+  {
+    "dataset": "SEED",
+    "seed": 43,
+    "model": "tridim",
+    "test_accuracy": 0.51863,
+    "test_f1": 0.49954,
+    "config": "configs/paper/full/SEED_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_seed43.log",
+    "log_sha256": "ecb58782a16feb6189ea928c207846a733df352b6b4b066cc0248f7c30ef61d0"
+  },
+  {
+    "dataset": "SEED",
+    "seed": 44,
+    "model": "tridim",
+    "test_accuracy": 0.52165,
+    "test_f1": 0.50682,
+    "config": "configs/paper/full/SEED_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_seed44.log",
+    "log_sha256": "bba55a51bd66ee1e1b78541051ddb54d7db055425b18c714a8169a13bf46848a"
+  },
+  {
+    "dataset": "SEED",
+    "seed": 45,
+    "model": "tridim",
+    "test_accuracy": 0.56697,
+    "test_f1": 0.5473,
+    "config": "configs/paper/full/SEED_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_seed45.log",
+    "log_sha256": "07cb2190d726936a46a42db5d48d8876dc41cb884590cec9ead207769e35a380"
+  },
+  {
+    "dataset": "SEED_V",
+    "seed": 17,
+    "model": "tridim",
+    "test_accuracy": 0.2409,
+    "test_f1": 0.19842,
+    "config": "configs/paper/full/SEED_V_10s_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_V_seed17.log",
+    "log_sha256": "c0e6c5627af6089291271d45443248527b6f6141b5b9e9789c30aa4f7b5247b6"
+  },
+  {
+    "dataset": "SEED_V",
+    "seed": 42,
+    "model": "tridim",
+    "test_accuracy": 0.33053,
+    "test_f1": 0.34069,
+    "config": "configs/paper/full/SEED_V_10s_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_V_seed42.log",
+    "log_sha256": "b2c93cfb85b27d641e4747489a5c825ba29881be34bd2cde32cef8f5d17573eb"
+  },
+  {
+    "dataset": "SEED_V",
+    "seed": 43,
+    "model": "tridim",
+    "test_accuracy": 0.2619,
+    "test_f1": 0.25663,
+    "config": "configs/paper/full/SEED_V_10s_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_V_seed43.log",
+    "log_sha256": "9dc2bcb1bb6241567498688470e703dbe9890b73a4b66437818bd6a197acf748"
+  },
+  {
+    "dataset": "SEED_V",
+    "seed": 44,
+    "model": "tridim",
+    "test_accuracy": 0.35994,
+    "test_f1": 0.35726,
+    "config": "configs/paper/full/SEED_V_10s_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_V_seed44.log",
+    "log_sha256": "7866d002ed3c99269c2e52c740cb94823b5b1702d439693bb04cfa7e0bfaa0b2"
+  },
+  {
+    "dataset": "SEED_V",
+    "seed": 45,
+    "model": "tridim",
+    "test_accuracy": 0.2521,
+    "test_f1": 0.20716,
+    "config": "configs/paper/full/SEED_V_10s_full.yaml",
+    "log_file": "logs/full_5seeds/SEED_V_seed45.log",
+    "log_sha256": "114313129a73fb89b1852a688f1340fdfa496d0f3951a38d61df3b6927ad53a8"
+  },
+  {
+    "dataset": "SHU",
+    "seed": 17,
+    "model": "tridim",
+    "test_accuracy": 0.61228,
+    "test_f1": 0.60749,
+    "config": "configs/paper/full/SHU_full.yaml",
+    "log_file": "logs/full_5seeds/SHU_seed17.log",
+    "log_sha256": "8495dd796e12d26829b52a30f91f89f24037d60541a4f227b3c4240e128fa275"
+  },
+  {
+    "dataset": "SHU",
+    "seed": 42,
+    "model": "tridim",
+    "test_accuracy": 0.55254,
+    "test_f1": 0.54373,
+    "config": "configs/paper/full/SHU_full.yaml",
+    "log_file": "logs/full_5seeds/SHU_seed42.log",
+    "log_sha256": "422ca067f6f43e2576a2c6ce73444e1345033d00a84f449334131b8859defed1"
+  },
+  {
+    "dataset": "SHU",
+    "seed": 43,
+    "model": "tridim",
+    "test_accuracy": 0.71967,
+    "test_f1": 0.71935,
+    "config": "configs/paper/full/SHU_full.yaml",
+    "log_file": "logs/full_5seeds/SHU_seed43.log",
+    "log_sha256": "c490ca248625a45e2a752bf159a4a25055b415168c2f9021373edd0b140cd37e"
+  },
+  {
+    "dataset": "SHU",
+    "seed": 44,
+    "model": "tridim",
+    "test_accuracy": 0.61925,
+    "test_f1": 0.61925,
+    "config": "configs/paper/full/SHU_full.yaml",
+    "log_file": "logs/full_5seeds/SHU_seed44.log",
+    "log_sha256": "83252b14b6d7d825b251900db5df264ebfdd3b472308478f6ed85f79a36f8663"
+  },
+  {
+    "dataset": "SHU",
+    "seed": 45,
+    "model": "tridim",
+    "test_accuracy": 0.62708,
+    "test_f1": 0.62686,
+    "config": "configs/paper/full/SHU_full.yaml",
+    "log_file": "logs/full_5seeds/SHU_seed45.log",
+    "log_sha256": "4786a9ea0b9416975124dbed04c43b415cc562b939ce71d664ed679ff115b65e"
+  },
+  {
+    "dataset": "SleepEDF_full",
+    "seed": 17,
+    "model": "tridim",
+    "test_accuracy": 0.86133,
+    "test_f1": 0.67345,
+    "config": "configs/paper/full/SleepEDF_full_senior_t40_full.yaml",
+    "log_file": "logs/full_5seeds/SleepEDF_full_seed17.log",
+    "log_sha256": "e3f09e12bf902355217babc1da6cf42f1c578e875af3ba78d2a6fa79d63f9e8c"
+  },
+  {
+    "dataset": "SleepEDF_full",
+    "seed": 42,
+    "model": "tridim",
+    "test_accuracy": 0.84739,
+    "test_f1": 0.64821,
+    "config": "configs/paper/full/SleepEDF_full_senior_t40_full.yaml",
+    "log_file": "logs/full_5seeds/SleepEDF_full_seed42.log",
+    "log_sha256": "bcced1a0ca730ce270c163c4d6fbe3f95d6323251ea460be3db7b301d2451f3d"
+  },
+  {
+    "dataset": "SleepEDF_full",
+    "seed": 43,
+    "model": "tridim",
+    "test_accuracy": 0.87907,
+    "test_f1": 0.70164,
+    "config": "configs/paper/full/SleepEDF_full_senior_t40_full.yaml",
+    "log_file": "logs/full_5seeds/SleepEDF_full_seed43.log",
+    "log_sha256": "4d791b70a5a7abc966a82512932b221573ee9cf3373dd77ed05562811d22f596"
+  },
+  {
+    "dataset": "SleepEDF_full",
+    "seed": 44,
+    "model": "tridim",
+    "test_accuracy": 0.81886,
+    "test_f1": 0.65003,
+    "config": "configs/paper/full/SleepEDF_full_senior_t40_full.yaml",
+    "log_file": "logs/full_5seeds/SleepEDF_full_seed44.log",
+    "log_sha256": "cd96a15e322979236ca43e529cbe8c20968215863d9ddb5fe0dac44a8092662d"
+  },
+  {
+    "dataset": "SleepEDF_full",
+    "seed": 45,
+    "model": "tridim",
+    "test_accuracy": 0.85961,
+    "test_f1": 0.69612,
+    "config": "configs/paper/full/SleepEDF_full_senior_t40_full.yaml",
+    "log_file": "logs/full_5seeds/SleepEDF_full_seed45.log",
+    "log_sha256": "3809c1d75f383e632f80023a8562964cd73a5ab2c08f7b98b2d1cfcb2f808b5f"
+  }
+]

@@ -1,21 +1,11 @@
-"""Train and evaluate the TriDim paper models.
+"""Train and evaluate TriDim with the five-seed Full protocol.
 
-The public protocol uses subject-aware 8:1:1 splits, seeds 5/42/43,
-validation-Accuracy checkpoint selection and sample
-standard deviation across seeds.  SleepEDF and SEED-V use the fixed manifests
-distributed in ``configs/splits``.
-
-Example (three-seed Full run on FACED):
-
-    python run.py \
-        --model tridim --data FACED_new \
-        --dataset_paths_yaml ./configs/paper/full/FACED_new_full.yaml \
-        --gpu 0 --gpu_idx 0 --num_workers 4 \
-        --seeds 5 42 43
+Use python scripts/run_full_paper.py to run all eight datasets.
 """
 from utils.experiment_record import collect_experiment_record
 import time
 import argparse
+import json
 import os
 import random
 import subprocess
@@ -315,7 +305,7 @@ if __name__ == "__main__":
     parser.add_argument("--itr", type=int, default=1, help="number of seeds, seeds = [seed_start, seed_start+itr-1]")
     parser.add_argument("--seed_start", type=int, default=42)
     parser.add_argument("--seeds", nargs="+", type=int, default=None,
-                        help="custom seed list, e.g. --seeds 5 42 43. overrides seed_start and itr when set")
+                        help="Seed list overriding seed_start and itr, e.g. --seeds 17 42 43 44 45")
     parser.add_argument("--train_epochs", type=int, default=30)
     parser.add_argument("--batch_size", type=int, default=16)
     parser.add_argument("--patience", type=int, default=8, help="early stopping patience")
@@ -333,10 +323,7 @@ if __name__ == "__main__":
         type=str,
         default="stratified_random",
         choices=["stratified_random", "external_manifest"],
-        help=(
-            "subject-aware stratified split, or the immutable per-seed "
-            "external manifest specified by the paper YAML"
-        ),
+        help="Subject-aware stratification or per-seed split indices for the prepared dataset",
     )
     parser.add_argument("--train_ratio", type=float, default=0.8)
     parser.add_argument("--val_ratio", type=float, default=0.1)
@@ -512,10 +499,9 @@ if __name__ == "__main__":
             errors.append("paper configurations require select_metric=Accuracy")
         manifest = getattr(args, "external_split_manifest", None)
         seeds = list(args.seeds or [])
-        protocols = ([5, 42, 43], [17, 42, 43, 44, 45])
-        single_run = len(seeds) == 1 and any(seeds[0] in group for group in protocols)
-        if seeds not in protocols and not single_run:
-            errors.append(f"Expected one benchmark seed or one of {protocols}")
+        benchmark_seeds = [17, 42, 43, 44, 45]
+        if seeds != benchmark_seeds and not (len(seeds) == 1 and seeds[0] in benchmark_seeds):
+            errors.append(f"Expected one benchmark seed or {benchmark_seeds}")
         if manifest:
             for seed in args.seeds:
                 path = str(manifest).format(seed=seed)
@@ -562,7 +548,20 @@ if __name__ == "__main__":
     else:
         # Generate the requested number of consecutive seeds.
         seed_list = [args.seed_start + ii for ii in range(args.itr)]
-    # seed range: [seed_start, seed_start + itr - 1]
+    # Direct runs use the same split generator as the multi-GPU launcher.
+    if args.split_mode == "external_manifest" and not args.external_split_manifest:
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.run_full_paper import benchmark_split
+
+        if args.data not in {"SEED_V", "SleepEDF_full"}:
+            raise ValueError("Supply --external_split_manifest for this dataset")
+        split_dir = TemporaryDirectory(prefix="tridim-")
+        args.external_split_manifest = str(Path(split_dir.name) / "split_{seed}.json")
+        for seed in seed_list:
+            split = benchmark_split(args.root_path, args.data, seed)
+            Path(args.external_split_manifest.format(seed=seed)).write_text(json.dumps(split))
+
     for seed in seed_list:
         random.seed(seed)
         os.environ["PYTHONHASHSEED"] = str(seed)
