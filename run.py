@@ -43,7 +43,7 @@ ALLOWED_CONFIG_PARAMS = {
     "gradient_clip_norm", "input_channel_coord_path", "itr", "k_basis_dim",
     "label_smoothing", "layer_scale_init", "learning_rate", "lradj", "model",
     "n_heads", "no_channel_prior", "num_class", "num_workers", "optimizer",
-    "patch_embed_dim", "patch_len", "patch_stride", "patience", "root_path",
+    "patch_embed_dim", "patch_len", "patch_stride", "patience", "renormalize_axis_fusion", "root_path",
     "seed", "seeds", "seed_start", "select_metric", "seq_len", "split_mode",
     "stem_dropout", "stem_hidden_mult", "stem_kernels", "t_basis_dim",
     "t_layer", "train_epochs", "train_ratio", "use_amp",

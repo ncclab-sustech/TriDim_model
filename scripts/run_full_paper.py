@@ -72,6 +72,8 @@ def main():
             target=output/f'{ds}_seed{seed}'
             cfg['root_path']=str(Path(cfg['root_path'].replace('${TRIDIM_DATA_ROOT}',data or '/path/to/preprocessed/eeg')).resolve())
             params.update(seeds=[seed],seed=seed,seed_start=seed,itr=1,gpu=0,gpu_idx=[0],use_multi_gpu=False)
+            if a.five_seeds:
+                params['renormalize_axis_fusion']=True
             for mapping in [cfg,params]:
                 for key in ['electrode_csv','canonical_channel_coord_path','input_channel_coord_path','external_split_manifest']:
                     if isinstance(mapping.get(key),str):

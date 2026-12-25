@@ -1,0 +1,144 @@
+[PROVENANCE] TriDim Full, SleepEDF_full, seed 17. Training and evaluation log with system paths and repeated split headers omitted.
+[subject_split] mode=external_manifest seed=17 sha256=631d062465241906b5fbafb7d7ff2119a614785626d60c776a79e3ee8eb5d0d9 train/val/test=22753/40871/43861
+================================================================================
+[Model] tridim
+[Model Params] Total: 946,431 (0.946 M)
+[Model Params] Trainable: 946,431 (0.946 M)
+[Model Params] Non-trainable: 0 (0.000 M)
+[Model Size] Parameters: 3.61 MB
+[Model Size] Buffers: 0.00 MB
+[Model Size] Total estimated: 3.61 MB
+================================================================================
+>>>>>>>start training : tridim_SleepEDF_full_encCKT_feCKT_roCKT_rmtri_axis_seed_17_dm_128_dp_0.15_tl_4_bs_32_lr0.0005_pl_80_cb32_kb16_tb16__6a81faff9eecaaab34b2d3ca0eceb075a5608fccaa67b6e37f7721cb06a50613>>>>>>>>>>>>>>>>>>>>>>>>>>
+(22753, 6000, 2)
+(22753,)
+(40871, 6000, 2)
+(40871,)
+Epoch: 1 cost time: 79.67912173271179
+Epoch: 1, Steps: 712, | Train Loss: 1.14676 | validation skipped (eval_freq=5)
+Epoch: 2 cost time: 84.96729803085327
+Epoch: 2, Steps: 712, | Train Loss: 0.81764 | validation skipped (eval_freq=5)
+Epoch: 3 cost time: 83.901047706604
+Epoch: 3, Steps: 712, | Train Loss: 0.73414 | validation skipped (eval_freq=5)
+Epoch: 4 cost time: 84.40025401115417
+Epoch: 4, Steps: 712, | Train Loss: 0.67501 | validation skipped (eval_freq=5)
+Epoch: 5 cost time: 83.95475006103516
+Epoch: 5, Steps: 712, | Train Loss: 0.64329
+Validation results --- Loss: 0.44796, Accuracy: 0.84745, Precision: 0.63151, Recall: 0.75111, F1: 0.66994, AUROC: 0.95829, AUPRC: 0.71257
+Metric score decreased (inf --> -0.847447).  Saving model ...
+
+Epoch: 6 cost time: 85.03596901893616
+Epoch: 6, Steps: 712, | Train Loss: 0.60935 | validation skipped (eval_freq=5)
+Epoch: 7 cost time: 83.96336078643799
+Epoch: 7, Steps: 712, | Train Loss: 0.57861 | validation skipped (eval_freq=5)
+Epoch: 8 cost time: 84.1296637058258
+Epoch: 8, Steps: 712, | Train Loss: 0.55745 | validation skipped (eval_freq=5)
+Epoch: 9 cost time: 84.71023201942444
+Epoch: 9, Steps: 712, | Train Loss: 0.53747 | validation skipped (eval_freq=5)
+Epoch: 10 cost time: 84.69063782691956
+Epoch: 10, Steps: 712, | Train Loss: 0.52118
+Validation results --- Loss: 0.46943, Accuracy: 0.85053, Precision: 0.66549, Recall: 0.75375, F1: 0.69474, AUROC: 0.95904, AUPRC: 0.71894
+Metric score decreased (-0.847447 --> -0.850530).  Saving model ...
+
+Epoch: 11 cost time: 85.57913970947266
+Epoch: 11, Steps: 712, | Train Loss: 0.50996 | validation skipped (eval_freq=5)
+Epoch: 12 cost time: 84.99345397949219
+Epoch: 12, Steps: 712, | Train Loss: 0.49772 | validation skipped (eval_freq=5)
+Epoch: 13 cost time: 84.14347743988037
+Epoch: 13, Steps: 712, | Train Loss: 0.48360 | validation skipped (eval_freq=5)
+Epoch: 14 cost time: 83.23854684829712
+Epoch: 14, Steps: 712, | Train Loss: 0.47303 | validation skipped (eval_freq=5)
+Epoch: 15 cost time: 83.84323453903198
+Epoch: 15, Steps: 712, | Train Loss: 0.46046
+Validation results --- Loss: 0.46621, Accuracy: 0.85210, Precision: 0.65716, Recall: 0.74997, F1: 0.68374, AUROC: 0.95856, AUPRC: 0.71444
+Metric score decreased (-0.850530 --> -0.852096).  Saving model ...
+
+Epoch: 16 cost time: 84.98942136764526
+Epoch: 16, Steps: 712, | Train Loss: 0.44524 | validation skipped (eval_freq=5)
+Epoch: 17 cost time: 84.66052031517029
+Epoch: 17, Steps: 712, | Train Loss: 0.43852 | validation skipped (eval_freq=5)
+Epoch: 18 cost time: 81.38572239875793
+Epoch: 18, Steps: 712, | Train Loss: 0.42558 | validation skipped (eval_freq=5)
+Epoch: 19 cost time: 77.94165110588074
+Epoch: 19, Steps: 712, | Train Loss: 0.41528 | validation skipped (eval_freq=5)
+Epoch: 20 cost time: 79.02770352363586
+Epoch: 20, Steps: 712, | Train Loss: 0.40072
+Validation results --- Loss: 0.49037, Accuracy: 0.85232, Precision: 0.65864, Recall: 0.74792, F1: 0.68587, AUROC: 0.95912, AUPRC: 0.71732
+Metric score decreased (-0.852096 --> -0.852316).  Saving model ...
+
+Epoch: 21 cost time: 85.74180722236633
+Epoch: 21, Steps: 712, | Train Loss: 0.38981 | validation skipped (eval_freq=5)
+Epoch: 22 cost time: 84.40551376342773
+Epoch: 22, Steps: 712, | Train Loss: 0.37758 | validation skipped (eval_freq=5)
+Epoch: 23 cost time: 82.67804288864136
+Epoch: 23, Steps: 712, | Train Loss: 0.36413 | validation skipped (eval_freq=5)
+Epoch: 24 cost time: 77.42824196815491
+Epoch: 24, Steps: 712, | Train Loss: 0.35378 | validation skipped (eval_freq=5)
+Epoch: 25 cost time: 81.86795425415039
+Epoch: 25, Steps: 712, | Train Loss: 0.34199
+Validation results --- Loss: 0.52298, Accuracy: 0.85775, Precision: 0.65722, Recall: 0.73613, F1: 0.68718, AUROC: 0.95606, AUPRC: 0.70655
+Metric score decreased (-0.852316 --> -0.857748).  Saving model ...
+
+Epoch: 26 cost time: 84.65581512451172
+Epoch: 26, Steps: 712, | Train Loss: 0.33620 | validation skipped (eval_freq=5)
+Epoch: 27 cost time: 84.77128338813782
+Epoch: 27, Steps: 712, | Train Loss: 0.32075 | validation skipped (eval_freq=5)
+Epoch: 28 cost time: 84.42629790306091
+Epoch: 28, Steps: 712, | Train Loss: 0.31050 | validation skipped (eval_freq=5)
+Epoch: 29 cost time: 84.50966167449951
+Epoch: 29, Steps: 712, | Train Loss: 0.29888 | validation skipped (eval_freq=5)
+Epoch: 30 cost time: 85.0283715724945
+Epoch: 30, Steps: 712, | Train Loss: 0.29159
+Validation results --- Loss: 0.61677, Accuracy: 0.84872, Precision: 0.65391, Recall: 0.74120, F1: 0.68170, AUROC: 0.95448, AUPRC: 0.70263
+EarlyStopping counter: 1 out of 50
+Epoch: 31 cost time: 86.11599135398865
+Epoch: 31, Steps: 712, | Train Loss: 0.27862 | validation skipped (eval_freq=5)
+Epoch: 32 cost time: 85.18194508552551
+Epoch: 32, Steps: 712, | Train Loss: 0.26695 | validation skipped (eval_freq=5)
+Epoch: 33 cost time: 84.29674935340881
+Epoch: 33, Steps: 712, | Train Loss: 0.25709 | validation skipped (eval_freq=5)
+Epoch: 34 cost time: 84.57689237594604
+Epoch: 34, Steps: 712, | Train Loss: 0.25315 | validation skipped (eval_freq=5)
+Epoch: 35 cost time: 84.57370853424072
+Epoch: 35, Steps: 712, | Train Loss: 0.24577
+Validation results --- Loss: 0.67447, Accuracy: 0.84659, Precision: 0.64777, Recall: 0.73956, F1: 0.67617, AUROC: 0.95474, AUPRC: 0.69702
+EarlyStopping counter: 2 out of 50
+Epoch: 36 cost time: 86.37789392471313
+Epoch: 36, Steps: 712, | Train Loss: 0.23161 | validation skipped (eval_freq=5)
+Epoch: 37 cost time: 84.29518675804138
+Epoch: 37, Steps: 712, | Train Loss: 0.22336 | validation skipped (eval_freq=5)
+Epoch: 38 cost time: 84.97596549987793
+Epoch: 38, Steps: 712, | Train Loss: 0.21807 | validation skipped (eval_freq=5)
+Epoch: 39 cost time: 83.87988495826721
+Epoch: 39, Steps: 712, | Train Loss: 0.21318 | validation skipped (eval_freq=5)
+Epoch: 40 cost time: 84.6590006351471
+Epoch: 40, Steps: 712, | Train Loss: 0.21088
+Validation results --- Loss: 0.72822, Accuracy: 0.84454, Precision: 0.64590, Recall: 0.73456, F1: 0.67231, AUROC: 0.95358, AUPRC: 0.69738
+EarlyStopping counter: 3 out of 50
+Epoch: 41 cost time: 85.95499897003174
+Epoch: 41, Steps: 712, | Train Loss: 0.20479 | validation skipped (eval_freq=5)
+Epoch: 42 cost time: 84.60713577270508
+Epoch: 42, Steps: 712, | Train Loss: 0.19559 | validation skipped (eval_freq=5)
+Epoch: 43 cost time: 84.77296948432922
+Epoch: 43, Steps: 712, | Train Loss: 0.19631 | validation skipped (eval_freq=5)
+Epoch: 44 cost time: 77.08494973182678
+Epoch: 44, Steps: 712, | Train Loss: 0.19236 | validation skipped (eval_freq=5)
+Epoch: 45 cost time: 80.54484796524048
+Epoch: 45, Steps: 712, | Train Loss: 0.18794
+Validation results --- Loss: 0.75154, Accuracy: 0.84405, Precision: 0.64603, Recall: 0.73147, F1: 0.67160, AUROC: 0.95324, AUPRC: 0.69636
+EarlyStopping counter: 4 out of 50
+Epoch: 46 cost time: 84.54844379425049
+Epoch: 46, Steps: 712, | Train Loss: 0.18584 | validation skipped (eval_freq=5)
+Epoch: 47 cost time: 83.37853837013245
+Epoch: 47, Steps: 712, | Train Loss: 0.18420 | validation skipped (eval_freq=5)
+Epoch: 48 cost time: 83.57445287704468
+Epoch: 48, Steps: 712, | Train Loss: 0.17924 | validation skipped (eval_freq=5)
+Epoch: 49 cost time: 82.00669026374817
+Epoch: 49, Steps: 712, | Train Loss: 0.18174 | validation skipped (eval_freq=5)
+Epoch: 50 cost time: 84.67892861366272
+Epoch: 50, Steps: 712, | Train Loss: 0.17960
+Validation results --- Loss: 0.76001, Accuracy: 0.84422, Precision: 0.64585, Recall: 0.73120, F1: 0.67220, AUROC: 0.95285, AUPRC: 0.69473
+EarlyStopping counter: 5 out of 50
+>>>>>>>testing : tridim_SleepEDF_full_encCKT_feCKT_roCKT_rmtri_axis_seed_17_dm_128_dp_0.15_tl_4_bs_32_lr0.0005_pl_80_cb32_kb16_tb16__6a81faff9eecaaab34b2d3ca0eceb075a5608fccaa67b6e37f7721cb06a50613<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+Validation results --- Loss: 0.52298, Accuracy: 0.85775, Precision: 0.65722, Recall: 0.73613, F1: 0.68718, AUROC: 0.95606, AUPRC: 0.70655
+Test results --- Loss: 0.43407, Accuracy: 0.86133, Precision: 0.64037, Recall: 0.73642, F1: 0.67345, AUROC: 0.96677, AUPRC: 0.71486

@@ -8,15 +8,15 @@ TriDim preserves three complementary axes of EEG signals: **channels (C)**, **sh
 
 *TriDim overview. EEG signals are organized into patches and projected along the three axes. Each TriDim block combines cross-axis attention, dimension-specific stochastic depth, and axis-specific feed-forward networks through learned softmax fusion. Multi-level readout aggregates representations from multiple blocks for prediction. Click the figure to view it at full resolution.*
 
-The archived Full benchmark reports **57.70% average accuracy across eight datasets**, using **three seeds (5, 42, and 43)** and a nominal **8:1:1 train/validation/test split**. Pretraining integrations are separate experiments.
+The [five-seed Full benchmark](logs/full_5seeds/) reports **57.28% average accuracy across eight datasets** using seeds 17, 42, 43, 44 and 45.
 
 ## What is included
 
 | Component | Contents |
 |---|---|
-| Supervised Full model | Model implementation, training code, eight dataset configurations, and a launcher for the 24 paper runs |
+| Supervised Full model | Model implementation, training code, eight dataset configurations, and a launcher for both seed sets |
 | Data preparation | Converters for eight downstream datasets, channel coordinates, and six fixed split manifests for SEED-V and SleepEDF |
-| Archived Full results | 24 per-seed log sections, machine-readable metrics, and result/file-hash verification |
+| Full results | 40 five-seed logs, 24 earlier three-seed logs, and result verification |
 | Pretraining | CBraMod+TriDim, CSBrain+TriDim, and REVE+TriDim integration code, pinned upstream revisions, and TUH2k presets |
 | Pretraining evidence | Archived convergence data, source notes, and checkpoint size/hash metadata |
 
@@ -37,7 +37,8 @@ TriDim_model/
 ├── exp/                 # Training and evaluation loops
 ├── models/tridim.py     # Supervised Full model
 ├── preprocessing/       # Eight downstream dataset converters
-├── logs/full/           # 24 archived Full log sections
+├── logs/full_5seeds/    # 40 Full runs
+├── logs/full/           # 24 earlier Full runs
 ├── reported/            # Per-run metrics, summary, and protocol
 ├── scripts/             # Full launcher and verification scripts
 ├── pretraining/
@@ -59,31 +60,31 @@ TriDim_model/
 
 </details>
 
-## Archived Full results
+## Full results
 
-Archived test accuracies are reported as **mean ± sample standard deviation** over seeds **5, 42, and 43**. Each run selects its checkpoint using **validation accuracy**, followed by held-out test evaluation.
+Test accuracy (%) is reported as **mean ± sample standard deviation**. Each run selects its checkpoint by validation accuracy. The [five-seed logs](logs/full_5seeds/) cover seeds 17, 42, 43, 44 and 45. The [earlier logs](logs/full/) cover seeds 5, 42 and 43.
 
-| Dataset | Accuracy (%) |
-|---|---:|
-| AD65 | 63.83 ± 6.10 |
-| SleepEDF | 85.61 ± 2.19 |
-| BCI-IV-2A | 56.60 ± 2.71 |
-| SHU-MI | 60.20 ± 7.16 |
-| PhysioNet-MI | 60.43 ± 8.00 |
-| FACED | 53.04 ± 2.87 |
-| SEED | 52.87 ± 2.22 |
-| SEED-V | 29.04 ± 4.34 |
-| **Eight-dataset macro average** | **57.70** |
+| Dataset | Five seeds | Three seeds (archive) |
+|---|---:|---:|
+| AD65 | 66.19 ± 10.80 | 63.83 ± 6.10 |
+| SleepEDF | 85.33 ± 2.23 | 85.61 ± 2.19 |
+| BCI-IV-2A | 50.83 ± 8.88 | 56.60 ± 2.71 |
+| SHU-MI | 62.62 ± 6.00 | 60.20 ± 7.16 |
+| PhysioNet-MI | 59.84 ± 6.64 | 60.43 ± 8.00 |
+| FACED | 51.73 ± 4.49 | 53.04 ± 2.87 |
+| SEED | 52.83 ± 2.47 | 52.87 ± 2.22 |
+| SEED-V | 28.91 ± 5.28 | 29.04 ± 4.34 |
+| **Eight-dataset macro average** | **57.28** | **57.70** |
 
 The macro average gives equal weight to each dataset mean; samples are not pooled across datasets. Comparisons require the same dataset set and evaluation protocol. Details are provided in the [paper protocol](PAPER_PROTOCOL.md) and [data preparation notes](data/README.md).
 
-Recompute the archived table and verify its source logs using Python, without installing PyTorch or downloading EEG data:
+Recompute both columns and verify the logs with Python. No PyTorch installation or EEG data is required.
 
 ```bash
 python scripts/verify_reported_results.py
 ```
 
-See the [24 run records](reported/full_24_runs.json), [result summary](reported/full_summary.csv), and [Full logs](logs/full/). The logs are retained, sanitized sections from historical runs, not new training output generated during repository preparation.
+The [24 run records](reported/full_24_runs.json) and [result summary](reported/full_summary.csv) refer to the earlier three-seed benchmark.
 
 ## Installation
 

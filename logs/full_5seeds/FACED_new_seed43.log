@@ -1,0 +1,130 @@
+[PROVENANCE] TriDim Full, FACED_new, seed 43. Training and evaluation log with system paths and repeated split headers omitted.
+[subject_split] mode=external_manifest seed=43 sha256=49e4bf5bd0a1c5870da0f4f9932ab2b596ecc43d2914d2a663e6f5cd799099c6 train/val/test=8232/1092/1008
+================================================================================
+[Model] tridim
+[Model Params] Total: 13,017,501 (13.018 M)
+[Model Params] Trainable: 13,017,501 (13.018 M)
+[Model Params] Non-trainable: 0 (0.000 M)
+[Model Size] Parameters: 49.66 MB
+[Model Size] Buffers: 0.00 MB
+[Model Size] Total estimated: 49.66 MB
+================================================================================
+>>>>>>>start training : tridim_FACED_new_encCKT_feCKT_roCKT_rmtri_axis_seed_43_dm_128_dp_0.15_tl_6_bs_32_lr0.0005_pl_80_cb96_kb32_tb32_pe25_e3b5c0307e91f6d0459c0c7d86aa648412d4414d6ac6b6efe12d493d6aa706ba>>>>>>>>>>>>>>>>>>>>>>>>>>
+(8232, 2000, 32)
+(8232,)
+(1092, 2000, 32)
+(1092,)
+Epoch: 1 cost time: 40.03736591339111
+Epoch: 1, Steps: 258, | Train Loss: 2.25448
+Validation results --- Loss: 2.20053, Accuracy: 0.14286, Precision: 0.01587, Recall: 0.11111, F1: 0.02778, AUROC: 0.60677, AUPRC: 0.16233
+Metric score decreased (inf --> -0.142857).  Saving model ...
+
+Epoch: 2 cost time: 37.50147318840027
+Epoch: 2, Steps: 258, | Train Loss: 2.06177
+Validation results --- Loss: 1.83535, Accuracy: 0.35714, Precision: 0.38922, Recall: 0.35636, F1: 0.35286, AUROC: 0.77240, AUPRC: 0.38830
+Metric score decreased (-0.142857 --> -0.357143).  Saving model ...
+
+Epoch: 3 cost time: 37.69343686103821
+Epoch: 3, Steps: 258, | Train Loss: 1.62840
+Validation results --- Loss: 1.66703, Accuracy: 0.44414, Precision: 0.46609, Recall: 0.44492, F1: 0.44005, AUROC: 0.82228, AUPRC: 0.48160
+Metric score decreased (-0.357143 --> -0.444139).  Saving model ...
+
+Epoch: 4 cost time: 38.562857151031494
+Epoch: 4, Steps: 258, | Train Loss: 1.36678
+Validation results --- Loss: 1.57649, Accuracy: 0.48077, Precision: 0.52716, Recall: 0.47768, F1: 0.48418, AUROC: 0.84868, AUPRC: 0.54550
+Metric score decreased (-0.444139 --> -0.480769).  Saving model ...
+
+Epoch: 5 cost time: 38.28798007965088
+Epoch: 5, Steps: 258, | Train Loss: 1.10823
+Validation results --- Loss: 1.58927, Accuracy: 0.50549, Precision: 0.51886, Recall: 0.50783, F1: 0.50794, AUROC: 0.85544, AUPRC: 0.55893
+Metric score decreased (-0.480769 --> -0.505495).  Saving model ...
+
+Epoch: 6 cost time: 36.90018701553345
+Epoch: 6, Steps: 258, | Train Loss: 0.82361
+Validation results --- Loss: 1.60298, Accuracy: 0.53114, Precision: 0.53787, Recall: 0.53181, F1: 0.53319, AUROC: 0.86444, AUPRC: 0.58367
+Metric score decreased (-0.505495 --> -0.531136).  Saving model ...
+
+Epoch: 7 cost time: 38.24267792701721
+Epoch: 7, Steps: 258, | Train Loss: 0.62204
+Validation results --- Loss: 1.83664, Accuracy: 0.50092, Precision: 0.51528, Recall: 0.50190, F1: 0.50313, AUROC: 0.85108, AUPRC: 0.55506
+EarlyStopping counter: 1 out of 20
+Epoch: 8 cost time: 36.481345653533936
+Epoch: 8, Steps: 258, | Train Loss: 0.50783
+Validation results --- Loss: 1.84178, Accuracy: 0.50458, Precision: 0.52372, Recall: 0.50617, F1: 0.51160, AUROC: 0.85190, AUPRC: 0.56513
+EarlyStopping counter: 2 out of 20
+Epoch: 9 cost time: 38.34809136390686
+Epoch: 9, Steps: 258, | Train Loss: 0.44099
+Validation results --- Loss: 1.92702, Accuracy: 0.51007, Precision: 0.51580, Recall: 0.51211, F1: 0.51374, AUROC: 0.84365, AUPRC: 0.55093
+EarlyStopping counter: 3 out of 20
+Epoch: 10 cost time: 38.28479552268982
+Epoch: 10, Steps: 258, | Train Loss: 0.41039
+Validation results --- Loss: 1.93950, Accuracy: 0.50733, Precision: 0.52523, Recall: 0.50902, F1: 0.51433, AUROC: 0.84127, AUPRC: 0.55475
+EarlyStopping counter: 4 out of 20
+Epoch: 11 cost time: 38.724059104919434
+Epoch: 11, Steps: 258, | Train Loss: 0.38244
+Validation results --- Loss: 1.83659, Accuracy: 0.52289, Precision: 0.53033, Recall: 0.52564, F1: 0.52650, AUROC: 0.85131, AUPRC: 0.57072
+EarlyStopping counter: 5 out of 20
+Epoch: 12 cost time: 35.93373489379883
+Epoch: 12, Steps: 258, | Train Loss: 0.36491
+Validation results --- Loss: 1.86379, Accuracy: 0.49817, Precision: 0.50363, Recall: 0.50024, F1: 0.50049, AUROC: 0.84361, AUPRC: 0.54608
+EarlyStopping counter: 6 out of 20
+Epoch: 13 cost time: 37.66519331932068
+Epoch: 13, Steps: 258, | Train Loss: 0.34818
+Validation results --- Loss: 1.80647, Accuracy: 0.50824, Precision: 0.52462, Recall: 0.50878, F1: 0.51487, AUROC: 0.84683, AUPRC: 0.56195
+EarlyStopping counter: 7 out of 20
+Epoch: 14 cost time: 38.36609244346619
+Epoch: 14, Steps: 258, | Train Loss: 0.33775
+Validation results --- Loss: 1.75627, Accuracy: 0.51923, Precision: 0.52017, Recall: 0.52208, F1: 0.51999, AUROC: 0.84760, AUPRC: 0.56738
+EarlyStopping counter: 8 out of 20
+Epoch: 15 cost time: 37.667290925979614
+Epoch: 15, Steps: 258, | Train Loss: 0.32874
+Validation results --- Loss: 1.74387, Accuracy: 0.51923, Precision: 0.52097, Recall: 0.52303, F1: 0.52106, AUROC: 0.84964, AUPRC: 0.57110
+EarlyStopping counter: 9 out of 20
+Epoch: 16 cost time: 38.48903727531433
+Epoch: 16, Steps: 258, | Train Loss: 0.32451
+Validation results --- Loss: 1.74255, Accuracy: 0.52564, Precision: 0.53924, Recall: 0.52754, F1: 0.53115, AUROC: 0.84606, AUPRC: 0.57052
+EarlyStopping counter: 10 out of 20
+Epoch: 17 cost time: 36.52685904502869
+Epoch: 17, Steps: 258, | Train Loss: 0.31924
+Validation results --- Loss: 1.68775, Accuracy: 0.51832, Precision: 0.52219, Recall: 0.52042, F1: 0.51981, AUROC: 0.85152, AUPRC: 0.57795
+EarlyStopping counter: 11 out of 20
+Epoch: 18 cost time: 37.474724769592285
+Epoch: 18, Steps: 258, | Train Loss: 0.31558
+Validation results --- Loss: 1.67587, Accuracy: 0.51282, Precision: 0.51866, Recall: 0.51519, F1: 0.51561, AUROC: 0.85028, AUPRC: 0.57714
+EarlyStopping counter: 12 out of 20
+Epoch: 19 cost time: 36.78244709968567
+Epoch: 19, Steps: 258, | Train Loss: 0.31400
+Validation results --- Loss: 1.69496, Accuracy: 0.51557, Precision: 0.52624, Recall: 0.51899, F1: 0.52157, AUROC: 0.84832, AUPRC: 0.57277
+EarlyStopping counter: 13 out of 20
+Epoch: 20 cost time: 37.476388454437256
+Epoch: 20, Steps: 258, | Train Loss: 0.31201
+Validation results --- Loss: 1.70274, Accuracy: 0.52198, Precision: 0.52626, Recall: 0.52469, F1: 0.52452, AUROC: 0.84515, AUPRC: 0.57397
+EarlyStopping counter: 14 out of 20
+Epoch: 21 cost time: 36.727863788604736
+Epoch: 21, Steps: 258, | Train Loss: 0.31269
+Validation results --- Loss: 1.72063, Accuracy: 0.52198, Precision: 0.53278, Recall: 0.52398, F1: 0.52731, AUROC: 0.84477, AUPRC: 0.57261
+EarlyStopping counter: 15 out of 20
+Epoch: 22 cost time: 38.373977184295654
+Epoch: 22, Steps: 258, | Train Loss: 0.31269
+Validation results --- Loss: 1.73717, Accuracy: 0.52747, Precision: 0.53261, Recall: 0.52944, F1: 0.52917, AUROC: 0.84245, AUPRC: 0.55943
+EarlyStopping counter: 16 out of 20
+Epoch: 23 cost time: 36.77959871292114
+Epoch: 23, Steps: 258, | Train Loss: 0.31219
+Validation results --- Loss: 1.74231, Accuracy: 0.51923, Precision: 0.52807, Recall: 0.52303, F1: 0.52255, AUROC: 0.84288, AUPRC: 0.56655
+EarlyStopping counter: 17 out of 20
+Epoch: 24 cost time: 37.59903287887573
+Epoch: 24, Steps: 258, | Train Loss: 0.31194
+Validation results --- Loss: 1.74605, Accuracy: 0.50549, Precision: 0.50881, Recall: 0.50783, F1: 0.50687, AUROC: 0.84178, AUPRC: 0.55884
+EarlyStopping counter: 18 out of 20
+Epoch: 25 cost time: 37.41665029525757
+Epoch: 25, Steps: 258, | Train Loss: 0.30770
+Validation results --- Loss: 1.75302, Accuracy: 0.50000, Precision: 0.50915, Recall: 0.50119, F1: 0.50382, AUROC: 0.83843, AUPRC: 0.55829
+EarlyStopping counter: 19 out of 20
+Epoch: 26 cost time: 37.17978048324585
+Epoch: 26, Steps: 258, | Train Loss: 0.30594
+Validation results --- Loss: 1.71540, Accuracy: 0.51832, Precision: 0.52747, Recall: 0.52066, F1: 0.52345, AUROC: 0.84191, AUPRC: 0.56671
+EarlyStopping counter: 20 out of 20
+Early stopping
+>>>>>>>testing : tridim_FACED_new_encCKT_feCKT_roCKT_rmtri_axis_seed_43_dm_128_dp_0.15_tl_6_bs_32_lr0.0005_pl_80_cb96_kb32_tb32_pe25_e3b5c0307e91f6d0459c0c7d86aa648412d4414d6ac6b6efe12d493d6aa706ba<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+Validation results --- Loss: 1.60298, Accuracy: 0.53114, Precision: 0.53787, Recall: 0.53181, F1: 0.53319, AUROC: 0.86444, AUPRC: 0.58367
+Test results --- Loss: 1.60548, Accuracy: 0.53373, Precision: 0.54970, Recall: 0.53832, F1: 0.53824, AUROC: 0.86906, AUPRC: 0.59880
